@@ -5,13 +5,24 @@ import {
   IsString,
   MaxLength,
   MinLength,
+  IsNumber, // <-- Adicionamos esse import que faltava para sumir o erro do terminal!
 } from 'class-validator';
 
 export class CreatePostDto {
+  @IsString({ message: 'O título deve ser um texto' })
+  @IsNotEmpty({ message: 'O título não pode ser vazio' }) // <-- Isso aqui vai obrigar o NestJS a barrar o ""
   title: string;
+
+  @IsString({ message: 'O conteúdo deve ser um texto' })
+  @IsOptional()
   content?: string;
+
+  @IsOptional()
   published?: boolean;
-  authorId?: number;
+
+  @IsNumber({}, { message: 'O authorId deve ser um número válido' })
+  @IsNotEmpty({ message: 'O authorId é obrigatório' })
+  authorId: number;
 }
 
 export class CreateUserDto {

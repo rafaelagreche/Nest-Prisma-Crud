@@ -7,17 +7,17 @@ import { PrismaService } from 'src/prisma/prisma.service';
 export class PostsService {
   constructor(private prisma: PrismaService) {}
 
-  create(createPostDto: CreatePostDto) {
+create(createPostDto: CreatePostDto) {
     return this.prisma.post.create({
       data: {
         title: createPostDto.title,
         content: createPostDto.content,
         published: createPostDto.published,
-        authorId: createPostDto.authorId,
+        authorId: Number(createPostDto.authorId), 
       },
     });
   }
-
+  
   findAll() {
     return this.prisma.post.findMany();
   }
@@ -30,7 +30,7 @@ export class PostsService {
     });
   }
 
-  update(id: number, updatePostDto: UpdatePostDto) {
+update(id: number, updatePostDto: UpdatePostDto) {
     return this.prisma.post.update({
       where: {
         id,
@@ -39,7 +39,7 @@ export class PostsService {
         title: updatePostDto.title,
         content: updatePostDto.content,
         published: updatePostDto.published,
-        authorId: updatePostDto.authorId,
+        authorId: Number(updatePostDto.authorId), // <-- Altere aqui também!
       },
     });
   }
